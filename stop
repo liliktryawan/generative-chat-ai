@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# Resolve script directory
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+cd "$DIR"
+
+# Auto-detect ADB
+ADB_BIN="adb"
+if ! command -v adb >/dev/null 2>&1; then
+    if [ -x "$HOME/Library/Android/sdk/platform-tools/adb" ]; then
+        ADB_BIN="$HOME/Library/Android/sdk/platform-tools/adb"
+    elif [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/platform-tools/adb" ]; then
+        ADB_BIN="$ANDROID_HOME/platform-tools/adb"
+    fi
+fi
+
+echo "🛑 Stopping AIAssist on device..."
+"$ADB_BIN" shell am force-stop com.my.aiassist
+echo "✅ AIAssist closed."

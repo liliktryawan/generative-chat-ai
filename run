@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+# Resolve script directory
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+cd "$DIR"
+
+# 1. Auto-detect JAVA_HOME if not set or invalid
+if [ -z "$JAVA_HOME" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then
+    if [ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]; then
+        export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+    elif [ -d "/Applications/Android Studio Preview.app/Contents/jbr/Contents/Home" ]; then
+        export JAVA_HOME="/Applications/Android Studio Preview.app/Contents/jbr/Contents/Home"
+    elif command -v /usr/libexec/java_home >/dev/null 2>&1; then
+        export JAVA_HOME="$(/usr/libexec/java_home 2>/dev/null)"
+    fi
+fi
+
+# 2. Auto-detect ADB
+ADB_BIN="adb"
+if ! command -v adb >/dev/null 2>&1; then
+    if [ -x "$HOME/Library/Android/sdk/platform-tools/adb" ]; then
+        ADB_BIN="$HOME/Library/Android/sdk/platform-tools/adb"
+    elif [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/platform-tools/adb" ]; then
+        ADB_BIN="$ANDROID_HOME/platform-tools/adb"
+    fi
+fi
+
+echo "🚀 Building & Installing AIAssist to device..."
+./gradlew :androidApp:installDebug
+
+if [ $? -eq 0 ]; then
+    echo "📱 Launching application on device..."
+    "$ADB_BIN" shell am start -n com.my.aiassist/.MainActivity
+    echo "✨ AIAssist is now running!"
+else
+    echo "❌ Build/Install failed."
+    exit 1
+fi

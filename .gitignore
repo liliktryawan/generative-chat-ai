@@ -1,0 +1,66 @@
+# Built application & package files
+*.apk
+*.aar
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Generated files & Gradle
+bin/
+gen/
+out/
+build/
+**/build/
+!src/**/build/
+.gradle/
+buildOutput/
+
+# Local Android SDK / NDK path
+local.properties
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+.kotlin/
+
+# Native / C++ / CMake build outputs
+.cxx/
+.externalNativeBuild/
+cmake-build-*/
+*.o
+*.so
+*.dylib
+*.a
+
+# AI Models & Large Binaries (Keep models out of git)
+*.gguf
+*.bin
+*.tmp
+
+# Signing keys
+*.jks
+*.keystore
+
+# iOS / Xcode
+xcuserdata/
+DerivedData/
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.pbxuser
+*.hmap
+*.xccheckout
+*.moved-aside
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# OS & Environment
+.DS_Store
+Thumbs.db
+captures/
+node_modules/

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle Drop Shadow -->
+    <path
+        android:pathData="M54,31 C54,44 42,56 29,56 C42,56 54,68 54,81 C54,68 66,56 79,56 C66,56 54,44 54,31 Z"
+        android:fillColor="#33000000" />
+
+    <!-- Main Large AI Sparkle Star (Center) -->
+    <path
+        android:pathData="M54,27 C54,41.5 41.5,54 27,54 C41.5,54 54,66.5 54,81 C54,66.5 66.5,54 81,54 C66.5,54 54,41.5 54,27 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="27"
+                android:startY="27"
+                android:endX="81"
+                android:endY="81"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#38BDF8" />
+                <item android:offset="0.5" android:color="#818CF8" />
+                <item android:offset="1.0" android:color="#C084FC" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner Core Glow Highlight for 3D Depth -->
+    <path
+        android:pathData="M54,36 C54,46 46,54 36,54 C46,54 54,62 54,72 C54,62 62,54 72,54 C62,54 54,46 54,36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="36"
+                android:endX="54"
+                android:endY="72"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="0.7" android:color="#E0F2FE" />
+                <item android:offset="1.0" android:color="#BAE6FD" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top-Right Accent Sparkle -->
+    <path
+        android:pathData="M78,28 C78,33.5 73.5,38 68,38 C73.5,38 78,42.5 78,48 C78,42.5 82.5,38 88,38 C82.5,38 78,33.5 78,28 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="68"
+                android:startY="28"
+                android:endX="88"
+                android:endY="48"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="1.0" android:color="#38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Bottom-Left Tiny Accent Star -->
+    <path
+        android:pathData="M32,68 C32,71 29,74 26,74 C29,74 32,77 32,80 C32,77 35,74 38,74 C35,74 32,71 32,68 Z"
+        android:fillColor="#C084FC" />
+</vector>

@@ -82,11 +82,28 @@ You can run the project directly through Android Studio or via CLI:
 ./run
 ```
 
-### 4. Download Model on First Launch
-When you open the app for the first time:
-1. Tap the **"Download Model (~800 MB)"** banner at the top.
-2. The app will fetch `Llama-3.2-1B-Instruct-Q4_K_M.gguf` from Hugging Face directly into app-private storage.
-3. Once downloaded, the status will show **"Llama 3.2 1B (Ready)"** and you are ready to chat completely offline!
+### 4. Download Model
+
+You can obtain the **Llama 3.2 1B Instruct (GGUF)** model using either of these two methods:
+
+#### Option A: In-App Download (Automatic)
+1. Open the app on your device.
+2. Tap the **"Download Model (~800 MB)"** banner at the top.
+3. The app will fetch `Llama-3.2-1B-Instruct-Q4_K_M.gguf` from Hugging Face directly into app-private storage.
+
+#### Option B: Manual Download via ADB (Fast Developer Setup)
+Developers can download the model on their PC/Mac and push it directly to the connected device via ADB:
+```bash
+# 1. Download model file from Hugging Face
+curl -L -o Llama-3.2-1B-Instruct-Q4_K_M.gguf "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+
+# 2. Push directly to the app's models directory on the Android device
+adb shell "run-as com.my.aiassist mkdir -p files/models"
+adb push Llama-3.2-1B-Instruct-Q4_K_M.gguf /data/local/tmp/
+adb shell "run-as com.my.aiassist cp /data/local/tmp/Llama-3.2-1B-Instruct-Q4_K_M.gguf files/models/"
+```
+
+Once the model is loaded, the app status will display **"Llama 3.2 1B (Ready)"** and you are ready to chat!
 
 ---
 

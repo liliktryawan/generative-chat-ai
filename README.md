@@ -1,6 +1,6 @@
-# 🤖 AIAssist
+# 🤖 Generative Chat AI
 
-**AIAssist** is a modern, high-performance on-device AI chat application built with **Kotlin Multiplatform (KMP)** and **Compose Multiplatform**. It features an on-device local Large Language Model (**Llama 3.2 1B**) running natively via C++ (`llama.cpp`) alongside real-time **Web Search (RAG)** capabilities for up-to-date internet grounding.
+**Generative Chat AI** is a modern, high-performance on-device AI chat application built with **Kotlin Multiplatform (KMP)** and **Compose Multiplatform**. It features an on-device local Large Language Model (**Llama 3.2 1B**) running natively via C++ (`llama.cpp`) alongside real-time **Web Search (RAG)** capabilities for up-to-date internet grounding.
 
 ---
 
@@ -23,7 +23,7 @@
 ## 🏗️ Architecture & Tech Stack
 
 ```
-AIAssist/
+generative-chat-ai/
 ├── androidApp/               # Android Application Module
 │   ├── src/main/cpp/         # Native C++ llama.cpp Inference Engine
 │   │   ├── ai_chat.cpp       # JNI Bridge, Context Management & Sampler
@@ -58,8 +58,8 @@ AIAssist/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/AIAssist.git
-cd AIAssist
+git clone https://github.com/liliktryawan/generative-chat-ai.git
+cd generative-chat-ai
 ```
 
 ### 2. Configure Web Search API Key (Optional)
